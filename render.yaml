@@ -1,0 +1,40 @@
+# ===============================================================================
+# Render Infrastructure Blueprint - render.yaml
+# ===============================================================================
+# Deploying Smart Student Performance Predictor to Render as two services:
+# 1. FastAPI Docker Web Service (Backend API + ML Model)
+# 2. Static / Docker Web Service (React Frontend UI)
+
+services:
+  # --- Service 1: FastAPI Backend Web Service ---
+  - type: web
+    name: student-predictor-backend
+    env: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    region: ohio
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: student-predictor-frontend
+          property: url
+
+  # --- Service 2: React Frontend Web Service ---
+  - type: web
+    name: student-predictor-frontend
+    env: docker
+    dockerContext: ./frontend
+    dockerfilePath: ./frontend/Dockerfile
+    region: ohio
+    plan: free
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: student-predictor-backend
+          property: url

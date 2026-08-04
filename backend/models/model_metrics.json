@@ -1,0 +1,91 @@
+{
+  "winning_model_name": "XGBoost Regressor",
+  "test_metrics": {
+    "mae": 3.081,
+    "rmse": 4.102,
+    "r2": 0.8511,
+    "best_params": {
+      "regressor__learning_rate": 0.1,
+      "regressor__max_depth": 3,
+      "regressor__n_estimators": 150,
+      "regressor__subsample": 0.8
+    }
+  },
+  "all_candidate_metrics": {
+    "Linear Regression": {
+      "mae": 3.506,
+      "rmse": 4.522,
+      "r2": 0.8191,
+      "best_params": {}
+    },
+    "Random Forest Regressor": {
+      "mae": 3.421,
+      "rmse": 4.468,
+      "r2": 0.8233,
+      "best_params": {
+        "regressor__max_depth": 16,
+        "regressor__min_samples_split": 5,
+        "regressor__n_estimators": 150
+      }
+    },
+    "Gradient Boosting Regressor": {
+      "mae": 3.144,
+      "rmse": 4.155,
+      "r2": 0.8472,
+      "best_params": {
+        "regressor__learning_rate": 0.1,
+        "regressor__max_depth": 3,
+        "regressor__n_estimators": 150
+      }
+    },
+    "XGBoost Regressor": {
+      "mae": 3.081,
+      "rmse": 4.102,
+      "r2": 0.8511,
+      "best_params": {
+        "regressor__learning_rate": 0.1,
+        "regressor__max_depth": 3,
+        "regressor__n_estimators": 150,
+        "regressor__subsample": 0.8
+      }
+    }
+  },
+  "feature_importances": {
+    "mock_test_score": 0.4126,
+    "attendance": 0.2648,
+    "hours_studied": 0.097,
+    "previous_score": 0.0853,
+    "assignments_completed": 0.0413,
+    "sleep_hours": 0.0345,
+    "screen_time": 0.0267,
+    "exercise_frequency": 0.0231,
+    "study_consistency": 0.0147
+  },
+  "dataset_benchmarks": {
+    "total_samples": 6000,
+    "feature_means": {
+      "hours_studied": 5.28,
+      "attendance": 76.99,
+      "previous_score": 69.66,
+      "sleep_hours": 7.24,
+      "assignments_completed": 8.2,
+      "screen_time": 3.54,
+      "exercise_frequency": 3.16,
+      "study_consistency": 5.39,
+      "mock_test_score": 51.25
+    },
+    "target_mean": 64.0,
+    "target_std": 10.59
+  },
+  "feature_names": [
+    "hours_studied",
+    "attendance",
+    "previous_score",
+    "sleep_hours",
+    "assignments_completed",
+    "screen_time",
+    "exercise_frequency",
+    "study_consistency",
+    "mock_test_score"
+  ]
+}

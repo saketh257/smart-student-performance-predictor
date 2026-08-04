@@ -1,0 +1,37 @@
+# ===============================================================================
+# Smart Student Performance Predictor - Docker Compose Orchestration
+# ===============================================================================
+# TEACHING CONCEPT: Docker Compose & Host Network Names
+# -------------------------------------------------------------------------------
+# Docker Compose launches multiple containers inside a shared virtual network.
+# IMPORTANT: The user's web browser runs OUTSIDE Docker on the host machine (`localhost`).
+# Therefore, `VITE_API_URL` passed to the React build MUST be `http://localhost:8000`,
+# NOT the internal container hostname (`http://backend:8000`), so the browser can reach it.
+
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: student_predictor_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - FRONTEND_URL=http://localhost:3000
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: student_predictor_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
